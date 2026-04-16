@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cainj3hr8hqdg"]
+
+[ext_resource type="Texture2D" uid="uid://40a42yst6g8t" path="res://Asset/Panorama e Skybox/qwantani_moon_noon_puresky_2k.exr" id="1_goq3l"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_fbd3y"]
+panorama = ExtResource("1_goq3l")
+energy_multiplier = 1.8
+
+[sub_resource type="Sky" id="Sky_cc3qd"]
+sky_material = SubResource("PanoramaSkyMaterial_fbd3y")
+process_mode = 3
+
+[sub_resource type="Environment" id="Environment_ahmf3"]
+background_mode = 2
+sky = SubResource("Sky_cc3qd")
+ambient_light_source = 3
+tonemap_mode = 3
+ssr_enabled = true
+ssao_enabled = true
+sdfgi_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=1162763949]
+environment = SubResource("Environment_ahmf3")
